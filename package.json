@@ -1,0 +1,47 @@
+{
+  "name": "gitwhy-mcp",
+  "version": "0.7.9",
+  "description": "GitWhy MCP server — captures the reasoning, decisions, and trade-offs behind code changes",
+  "mcpName": "io.github.gitwhy-cli/gitwhy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gitwhy-cli/gitwhy.git"
+  },
+  "homepage": "https://gitwhy.dev",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "gitwhy",
+    "git",
+    "ai",
+    "coding-agent",
+    "context",
+    "claude",
+    "cursor"
+  ],
+  "bin": {
+    "gitwhy-mcp": "./run.js"
+  },
+  "scripts": {
+    "postinstall": "node install.js"
+  },
+  "files": [
+    "install.js",
+    "run.js",
+    "checksums.json",
+    "LICENSE"
+  ],
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

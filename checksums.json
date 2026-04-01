@@ -1,0 +1,7 @@
+{
+  "darwin_arm64": "a0b8684f2d84a4e29c5165c56868929a3172cda1c35b44a133403c7c8326ddd8",
+  "darwin_amd64": "37b432124a057bae2b8e70374523987e72be6cdfc6f9985f159592dbdf253995",
+  "linux_arm64": "623086fca13974bf9d6325e9d4d0aa2e20fe5d3480b79fc9b4d5f6a1817d793f",
+  "linux_amd64": "",
+  "windows_amd64": ""
+}

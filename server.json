@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gitwhy-cli/gitwhy",
+  "title": "GitWhy — The Context Layer for Git",
+  "description": "The shared AI context engine for git — save, search, and share the reasoning behind code changes.",
+  "repository": {
+    "url": "https://github.com/gitwhy-cli/gitwhy",
+    "source": "github"
+  },
+  "version": "0.7.9",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "gitwhy-mcp",
+      "version": "0.7.9",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "description": "GitWhy API key for cloud sync, publish, and PR comment features. Not required for local-only context saving.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true,
+          "name": "GITWHY_API_KEY"
+        }
+      ]
+    }
+  ]
+}
