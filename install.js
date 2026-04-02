@@ -103,7 +103,13 @@ function download(url, redirectCount) {
           [301, 302, 303, 307, 308].includes(res.statusCode) &&
           res.headers.location
         ) {
-          return download(res.headers.location, redirectCount + 1).then(
+          const target = res.headers.location;
+          // SECURITY: Reject HTTP downgrade redirects to prevent MITM binary substitution.
+          if (!target.startsWith("https://")) {
+            reject(new Error(`Refusing non-HTTPS redirect to ${target} — HTTPS required`));
+            return;
+          }
+          return download(target, redirectCount + 1).then(
             resolve,
             reject
           );
@@ -160,12 +166,15 @@ function extractZip(buffer, destDir, binaryName) {
   const tmpFile = path.join(os.tmpdir(), `gitwhy-${Date.now()}.zip`);
   fs.writeFileSync(tmpFile, buffer);
   try {
-    // execFileSync avoids shell injection — args passed as array
+    // execFileSync avoids shell injection — separate args prevent PowerShell string breakout.
     execFileSync(
       "powershell",
       [
         "-Command",
-        `Expand-Archive -Path '${tmpFile}' -DestinationPath '${destDir}' -Force`,
+        "Expand-Archive",
+        "-Path", tmpFile,
+        "-DestinationPath", destDir,
+        "-Force",
       ],
       { stdio: "pipe" }
     );
@@ -196,15 +205,23 @@ async function main() {
 
   const buffer = await download(url);
 
-  // Verify checksum if available
+  // Verify checksum — SECURITY: never skip for known platforms.
   if (CHECKSUMS) {
     const key = getChecksumKey(info);
     const expected = CHECKSUMS[key];
     if (expected) {
       verifySha256(buffer, expected, path.basename(url));
+    } else if (key in CHECKSUMS && expected === "") {
+      // Checksum entry exists but is empty — likely a dev placeholder.
+      // Fail hard to prevent installing an unverified binary.
+      throw new Error(
+        `Checksum for ${key} is empty — cannot verify binary integrity. ` +
+        `This is likely a development build. Install via Homebrew instead: ` +
+        `brew install gitwhy-cli/tap/git-why`
+      );
     } else {
       console.warn(
-        `  Warning: No checksum found for ${key}, skipping verification`
+        `  Warning: No checksum entry for ${key}, skipping verification`
       );
     }
   } else {
