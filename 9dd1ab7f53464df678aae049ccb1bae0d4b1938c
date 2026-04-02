@@ -1,0 +1,23 @@
+README.md
+  9d5a5c4bb1dd133b 93-95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.5",
+  "base_commit_sha": "9dd1ab7f53464df678aae049ccb1bae0d4b1938c",
+  "prompts": {
+    "9d5a5c4bb1dd133b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "72833d24-8393-42d2-a684-a947e16eb4cb",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "Quan Nguyen",
+      "messages": [],
+      "total_additions": 3,
+      "total_deletions": 1,
+      "accepted_lines": 3,
+      "overriden_lines": 0
+    }
+  }
+}
