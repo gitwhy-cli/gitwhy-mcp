@@ -90,7 +90,9 @@ Add to `.vscode/mcp.json`:
 For cloud features (sync, publish, PR comments), you need a GitWhy API key:
 
 1. Sign up at [app.gitwhy.dev](https://app.gitwhy.dev)
-2. Run `git why setup` to authenticate locally
+2. Get your API key at [app.gitwhy.dev/dashboard/api-keys](https://app.gitwhy.dev/dashboard/api-keys)
+3. For local CLI: run `git why setup` to authenticate
+4. For remote (Smithery/Glama): paste your API key when prompted
 
 ## Links
 

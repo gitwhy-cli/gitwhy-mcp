@@ -18,7 +18,7 @@
       },
       "environmentVariables": [
         {
-          "description": "GitWhy API key for cloud sync, publish, and PR comment features. Not required for local-only context saving.",
+          "description": "GitWhy API key for cloud sync, publish, and PR comment features. Get your key at https://app.gitwhy.dev/dashboard/api-keys",
           "isRequired": false,
           "format": "string",
           "isSecret": true,
